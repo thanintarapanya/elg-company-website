@@ -1,17 +1,18 @@
 import type { Metadata } from "next";
-import { EB_Garamond, Manrope } from "next/font/google";
+import { Space_Grotesk, Inter } from "next/font/google";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { LanguageProvider } from "@/context/LanguageContext";
 import "./globals.css";
 
-const ebGaramond = EB_Garamond({
+const spaceGrotesk = Space_Grotesk({
   subsets: ["latin"],
   variable: "--font-headline",
   display: "swap",
+  weight: ["300", "400", "500", "600", "700"],
 });
 
-const manrope = Manrope({
+const inter = Inter({
   subsets: ["latin"],
   variable: "--font-body",
   display: "swap",
@@ -20,20 +21,24 @@ const manrope = Manrope({
 export const metadata: Metadata = {
   metadataBase: new URL("https://embeddedlinuxgroup.com"),
   title: {
-    default: "Embedded Linux Group Co.,Ltd.",
+    default: "Embedded Linux Group Co.,Ltd. | Custom Linux BSP & Edge AI",
     template: "%s | Embedded Linux Group",
   },
   description:
-    "Expert embedded engineering at agile scale. Embedded Linux, RTOS, IoT, and AI solutions from prototype to mass production — no MOQ. Based in Thailand, serving global clients.",
+    "Expert embedded Linux development — custom Linux BSP, Yocto Project, RTOS firmware, and edge AI inference. Prototype to production with no MOQ. Based in Thailand.",
   keywords: [
-    "embedded Linux",
-    "RTOS",
-    "IoT development",
-    "embedded AI",
-    "industrial automation",
-    "hardware design",
-    "firmware development",
-    "Thailand embedded engineering",
+    "embedded Linux development",
+    "custom Linux BSP",
+    "Yocto Project",
+    "RTOS firmware development",
+    "edge AI inference",
+    "TinyML",
+    "IoT platform development",
+    "industrial IoT solutions",
+    "prototype to production",
+    "hardware design services",
+    "no MOQ embedded systems",
+    "embedded systems consulting Thailand",
   ],
   authors: [{ name: "Embedded Linux Group Co.,Ltd." }],
   creator: "Embedded Linux Group Co.,Ltd.",
@@ -43,9 +48,9 @@ export const metadata: Metadata = {
     googleBot: { index: true, follow: true, "max-snippet": -1, "max-image-preview": "large" },
   },
   openGraph: {
-    title: "Embedded Linux Group Co.,Ltd.",
+    title: "Embedded Linux Group | Custom Linux BSP & Edge AI",
     description:
-      "Expert embedded engineering — Embedded Linux, RTOS, IoT, and AI from prototype to mass production.",
+      "Expert embedded Linux development, Yocto BSP, RTOS firmware, and edge AI inference — prototype to production, no MOQ.",
     url: "https://embeddedlinuxgroup.com",
     siteName: "Embedded Linux Group",
     locale: "en_US",
@@ -53,9 +58,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Embedded Linux Group Co.,Ltd.",
+    title: "Embedded Linux Group | Custom Linux BSP & Edge AI",
     description:
-      "Expert embedded engineering — Embedded Linux, RTOS, IoT, and AI from prototype to mass production.",
+      "Expert embedded Linux development, Yocto BSP, RTOS firmware, and edge AI inference — prototype to production, no MOQ.",
     creator: "@EmbeddedLinuxGroup",
   },
   alternates: { canonical: "https://embeddedlinuxgroup.com" },
@@ -82,7 +87,7 @@ export default function RootLayout({
         </style>
       </head>
       <body
-        className={`${ebGaramond.variable} ${manrope.variable} bg-background text-on-background font-body selection:bg-primary-fixed-dim selection:text-on-primary-fixed antialiased flex flex-col min-h-screen`}
+        className={`${spaceGrotesk.variable} ${inter.variable} bg-background text-on-background font-body selection:bg-primary-fixed-dim selection:text-on-primary-fixed antialiased flex flex-col min-h-screen`}
       >
         <LanguageProvider>
           <Navbar />
