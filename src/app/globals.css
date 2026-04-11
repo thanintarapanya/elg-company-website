@@ -1,71 +1,71 @@
 @import "tailwindcss";
 
 @theme {
-  /* === Primary: Vibrant Orange (brand) === */
-  --color-primary: #EA580C;
+  /* === Primary: ELG Orange === */
+  --color-primary: #F4511E;
   --color-on-primary: #FFFFFF;
-  --color-primary-container: #F97316;
+  --color-primary-container: #FF7043;
   --color-on-primary-container: #FFFFFF;
-  --color-primary-fixed: #FEF3EC;
-  --color-primary-fixed-dim: #FED7B8;
-  --color-on-primary-fixed: #7C1D06;
-  --color-on-primary-fixed-variant: #C2440A;
-  --color-inverse-primary: #FDBA74;
-  --color-surface-tint: #EA580C;
+  --color-primary-fixed: #FBE9E7;
+  --color-primary-fixed-dim: #FFCCBC;
+  --color-on-primary-fixed: #BF360C;
+  --color-on-primary-fixed-variant: #E64A19;
+  --color-inverse-primary: #FFAB91;
+  --color-surface-tint: #F4511E;
 
-  /* === Secondary: Neutral Grey === */
-  --color-secondary: #6B7280;
+  /* === Secondary: Charcoal Grey === */
+  --color-secondary: #5F6368;
   --color-on-secondary: #FFFFFF;
-  --color-secondary-container: #F3F4F6;
-  --color-on-secondary-container: #111827;
-  --color-secondary-fixed: #F3F4F6;
-  --color-secondary-fixed-dim: #D1D5DB;
-  --color-on-secondary-fixed: #111827;
-  --color-on-secondary-fixed-variant: #374151;
+  --color-secondary-container: #F1F3F4;
+  --color-on-secondary-container: #0D0D0D;
+  --color-secondary-fixed: #F1F3F4;
+  --color-secondary-fixed-dim: #DADCE0;
+  --color-on-secondary-fixed: #0D0D0D;
+  --color-on-secondary-fixed-variant: #3C4043;
 
-  /* === Tertiary: Amber (orange family accent) === */
-  --color-tertiary: #D97706;
+  /* === Tertiary: Deep Orange === */
+  --color-tertiary: #E65100;
   --color-on-tertiary: #FFFFFF;
-  --color-tertiary-container: #FEF3C7;
-  --color-on-tertiary-container: #78350F;
-  --color-tertiary-fixed: #FEF3C7;
-  --color-tertiary-fixed-dim: #FCD34D;
-  --color-on-tertiary-fixed: #78350F;
-  --color-on-tertiary-fixed-variant: #92400E;
+  --color-tertiary-container: #FFF3E0;
+  --color-on-tertiary-container: #BF360C;
+  --color-tertiary-fixed: #FFF3E0;
+  --color-tertiary-fixed-dim: #FFE0B2;
+  --color-on-tertiary-fixed: #BF360C;
+  --color-on-tertiary-fixed-variant: #E64A19;
 
   /* === Error === */
-  --color-error: #DC2626;
+  --color-error: #D32F2F;
   --color-on-error: #FFFFFF;
-  --color-error-container: #FEE2E2;
-  --color-on-error-container: #7F1D1D;
+  --color-error-container: #FFEBEE;
+  --color-on-error-container: #B71C1C;
 
-  /* === Surface / Background (clean white + light grey) === */
-  --color-background: #F9FAFB;
-  --color-on-background: #111827;
+  /* === Surface / Background === */
+  --color-background: #F8F9FA;
+  --color-on-background: #0D0D0D;
   --color-surface: #FFFFFF;
-  --color-on-surface: #111827;
-  --color-surface-variant: #F3F4F6;
-  --color-on-surface-variant: #4B5563;
-  --color-surface-dim: #E5E7EB;
+  --color-on-surface: #0D0D0D;
+  --color-surface-variant: #F1F3F4;
+  --color-on-surface-variant: #5F6368;
+  --color-surface-dim: #E8EAED;
   --color-surface-bright: #FFFFFF;
   --color-surface-container-lowest: #FFFFFF;
-  --color-surface-container-low: #F9FAFB;
-  --color-surface-container: #F3F4F6;
-  --color-surface-container-high: #E5E7EB;
-  --color-surface-container-highest: #D1D5DB;
+  --color-surface-container-low: #F8F9FA;
+  --color-surface-container: #F1F3F4;
+  --color-surface-container-high: #E8EAED;
+  --color-surface-container-highest: #DADCE0;
 
   /* === Inverse === */
-  --color-inverse-surface: #111827;
-  --color-inverse-on-surface: #F9FAFB;
+  --color-inverse-surface: #0D0D0D;
+  --color-inverse-on-surface: #F8F9FA;
 
   /* === Outline === */
-  --color-outline: #9CA3AF;
-  --color-outline-variant: #E5E7EB;
+  --color-outline: #9AA0A6;
+  --color-outline-variant: #DADCE0;
 
   /* === Typography === */
-  --font-headline: "Space Grotesk", sans-serif;
-  --font-body: "Inter", sans-serif;
-  --font-label: "Inter", sans-serif;
+  --font-headline: "Syne", sans-serif;
+  --font-body: "DM Sans", sans-serif;
+  --font-label: "DM Sans", sans-serif;
 }
 
 @layer base {
@@ -75,11 +75,11 @@
 }
 
 @layer utilities {
-  .hide-scrollbar::-webkit-scrollbar {
-    display: none;
-  }
-  .hide-scrollbar {
-    -ms-overflow-style: none;
-    scrollbar-width: none;
+  .hide-scrollbar::-webkit-scrollbar { display: none; }
+  .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+  .dot-grid {
+    background-image: radial-gradient(circle, #DADCE0 1px, transparent 1px);
+    background-size: 24px 24px;
   }
 }

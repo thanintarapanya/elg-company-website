@@ -169,7 +169,7 @@ export default function ProductsPage() {
           </motion.div>
         </div>
         <div className="absolute top-0 right-0 w-1/2 h-full -z-0 opacity-20 pointer-events-none">
-          <div className="w-full h-full bg-[radial-gradient(circle_at_60%_40%,#EA580C_0%,transparent_60%)]"></div>
+          <div className="w-full h-full bg-[radial-gradient(circle_at_60%_40%,#F4511E_0%,transparent_60%)]"></div>
         </div>
       </motion.section>
 

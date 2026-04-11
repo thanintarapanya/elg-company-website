@@ -1,21 +1,22 @@
 import type { Metadata } from "next";
-import { Space_Grotesk, Inter } from "next/font/google";
+import { Syne, DM_Sans } from "next/font/google";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { LanguageProvider } from "@/context/LanguageContext";
 import "./globals.css";
 
-const spaceGrotesk = Space_Grotesk({
+const syne = Syne({
   subsets: ["latin"],
   variable: "--font-headline",
   display: "swap",
-  weight: ["300", "400", "500", "600", "700"],
+  weight: ["400", "500", "600", "700", "800"],
 });
 
-const inter = Inter({
+const dmSans = DM_Sans({
   subsets: ["latin"],
   variable: "--font-body",
   display: "swap",
+  weight: ["300", "400", "500", "600", "700"],
 });
 
 export const metadata: Metadata = {
@@ -87,7 +88,7 @@ export default function RootLayout({
         </style>
       </head>
       <body
-        className={`${spaceGrotesk.variable} ${inter.variable} bg-background text-on-background font-body selection:bg-primary-fixed-dim selection:text-on-primary-fixed antialiased flex flex-col min-h-screen`}
+        className={`${syne.variable} ${dmSans.variable} bg-background text-on-background font-body selection:bg-primary-fixed-dim selection:text-on-primary-fixed antialiased flex flex-col min-h-screen`}
       >
         <LanguageProvider>
           <Navbar />

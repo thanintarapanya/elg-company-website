@@ -7,16 +7,13 @@ import { motion, AnimatePresence, Variants } from "framer-motion";
 import { useLanguage } from "@/context/LanguageContext";
 
 const fadeUp: Variants = {
-  hidden: { opacity: 0, y: 30 },
-  visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: "easeOut" } }
+  hidden: { opacity: 0, y: 24 },
+  visible: { opacity: 1, y: 0, transition: { duration: 0.55, ease: [0.22, 1, 0.36, 1] } },
 };
 
 const staggerContainer: Variants = {
   hidden: { opacity: 0 },
-  visible: {
-    opacity: 1,
-    transition: { staggerChildren: 0.2 }
-  }
+  visible: { opacity: 1, transition: { staggerChildren: 0.12 } },
 };
 
 const LOGO_NUMS = [19, 20, 21, 22, 23, 24, 25, 26, 27];
@@ -88,18 +85,18 @@ const INDUSTRY_KEYS = ["All Industries", "Industrial Automation", "Medical Syste
 const SERVICE_FILTERS = ["All Services", "Embedded Linux & RTOS", "Embedded AI", "Embedded IoT", "Software Development with UX/UI"];
 
 const HOME_SERVICES = [
-  { icon: "developer_board", titleEN: "Embedded Linux & RTOS", titleTH: "Embedded Linux & RTOS", descEN: "Robust kernel optimization and real-time implementations for industrial infrastructure.", descTH: "การเพิ่มประสิทธิภาพ kernel และการใช้งาน real-time สำหรับโครงสร้างพื้นฐานอุตสาหกรรม", filter: "Embedded Linux & RTOS" },
-  { icon: "memory", titleEN: "Embedded AI", titleTH: "Embedded AI", descEN: "On-device neural networks and intelligent edge compute for real-time decision making.", descTH: "เครือข่ายประสาทเทียมบนอุปกรณ์และ edge compute อัจฉริยะสำหรับการตัดสินใจแบบเรียลไทม์", filter: "Embedded AI" },
-  { icon: "hub", titleEN: "Embedded IoT", titleTH: "Embedded IoT", descEN: "Scalable sensor networks and high-performance compute at the extreme edge.", descTH: "เครือข่ายเซ็นเซอร์ที่ปรับขนาดได้และการประมวลผลประสิทธิภาพสูงที่ edge สูงสุด", filter: "Embedded IoT" },
-  { icon: "brush", titleEN: "Software Dev with UX/UI", titleTH: "พัฒนาซอฟต์แวร์พร้อม UX/UI", descEN: "Custom application layers and intuitive interfaces for complex machine hardware.", descTH: "เลเยอร์แอปพลิเคชันกำหนดเองและอินเทอร์เฟซที่ใช้งานง่ายสำหรับฮาร์ดแวร์เครื่องจักรที่ซับซ้อน", filter: "Software Development with UX/UI" },
+  { icon: "developer_board", titleEN: "Embedded Linux & RTOS", titleTH: "Embedded Linux & RTOS", descEN: "Kernel hardening, BSP development, and real-time implementations for industrial-grade embedded Linux deployments.", descTH: "การเพิ่มประสิทธิภาพ kernel และการใช้งาน real-time สำหรับโครงสร้างพื้นฐานอุตสาหกรรม", filter: "Embedded Linux & RTOS" },
+  { icon: "memory", titleEN: "Edge AI & TinyML", titleTH: "Edge AI & TinyML", descEN: "On-device neural networks and quantized model inference for real-time decision making at the extreme edge.", descTH: "เครือข่ายประสาทเทียมบนอุปกรณ์และ edge compute อัจฉริยะสำหรับการตัดสินใจแบบเรียลไทม์", filter: "Embedded AI" },
+  { icon: "hub", titleEN: "IoT Platform & Firmware", titleTH: "IoT Platform & Firmware", descEN: "Scalable sensor networks and secure device-to-cloud communication with OTA lifecycle management.", descTH: "เครือข่ายเซ็นเซอร์ที่ปรับขนาดได้และการประมวลผลประสิทธิภาพสูงที่ edge สูงสุด", filter: "Embedded IoT" },
+  { icon: "brush", titleEN: "Embedded Software & HMI", titleTH: "Embedded Software & HMI", descEN: "Custom application layers and industrial HMI interfaces for complex machine hardware and connected devices.", descTH: "เลเยอร์แอปพลิเคชันกำหนดเองและอินเทอร์เฟซที่ใช้งานง่ายสำหรับฮาร์ดแวร์เครื่องจักรที่ซับซ้อน", filter: "Software Development with UX/UI" },
 ];
 
 const INDUSTRY_LABELS: Record<string, { en: string; th: string }> = {
   "All Industries": { en: "All Industries", th: "ทุกอุตสาหกรรม" },
   "Industrial Automation": { en: "Industrial Automation", th: "ระบบอัตโนมัติอุตสาหกรรม" },
-  "Medical Systems": { en: "Medical Systems", th: "ระบบการแพทย์" },
+  "Medical Systems": { en: "Medical Devices", th: "ระบบการแพทย์" },
   "Automotive": { en: "Automotive", th: "ยานยนต์" },
-  "Agriculture": { en: "Agriculture", th: "เกษตรกรรม" },
+  "Agriculture": { en: "Agriculture Tech", th: "เกษตรกรรม" },
   "Smart Home": { en: "Smart Home", th: "บ้านอัจฉริยะ" },
   "Educational": { en: "Educational", th: "การศึกษา" },
   "Entertainment": { en: "Entertainment", th: "ความบันเทิง" },
@@ -109,10 +106,21 @@ const INDUSTRY_LABELS: Record<string, { en: string; th: string }> = {
 const SERVICE_LABELS: Record<string, { en: string; th: string }> = {
   "All Services": { en: "All Services", th: "ทุกบริการ" },
   "Embedded Linux & RTOS": { en: "Embedded Linux & RTOS", th: "Embedded Linux & RTOS" },
-  "Embedded AI": { en: "Embedded AI", th: "Embedded AI" },
-  "Embedded IoT": { en: "Embedded IoT", th: "Embedded IoT" },
-  "Software Development with UX/UI": { en: "Software Dev with UX/UI", th: "พัฒนาซอฟต์แวร์พร้อม UX/UI" },
+  "Embedded AI": { en: "Edge AI & TinyML", th: "Embedded AI" },
+  "Embedded IoT": { en: "IoT Platform & Firmware", th: "Embedded IoT" },
+  "Software Development with UX/UI": { en: "Embedded Software & HMI", th: "พัฒนาซอฟต์แวร์พร้อม UX/UI" },
 };
+
+function SectionLabel({ children }: { children: React.ReactNode }) {
+  return (
+    <div className="flex items-center gap-2 mb-4">
+      <span className="w-2.5 h-2.5 bg-primary rounded-sm flex-shrink-0" />
+      <span className="text-[11px] font-bold uppercase tracking-[0.14em] text-on-surface-variant">
+        {children}
+      </span>
+    </div>
+  );
+}
 
 export default function Home() {
   const { lang, t } = useLanguage();
@@ -128,106 +136,167 @@ export default function Home() {
   return (
     <>
       <main>
-        {/* Hero Section */}
-        <section className="relative overflow-hidden pt-32 pb-40">
-          <motion.div
-            className="max-w-7xl mx-auto px-6 relative z-10 text-center"
-            initial="hidden"
-            animate="visible"
-            variants={staggerContainer}
-          >
-            <motion.h1 variants={fadeUp} className="font-headline text-6xl md:text-8xl text-on-surface leading-[1.1] tracking-tight mb-8">
-              {lang === "en" ? (
-                <>Expert Engineering <br className="hidden md:block" /> Meet Agile Scale</>
-              ) : (
-                <>ความเชี่ยวชาญด้านวิศวกรรม <br className="hidden md:block" /> พบกับความยืดหยุ่น</>
-              )}
-            </motion.h1>
-            <motion.p variants={fadeUp} className="max-w-2xl mx-auto text-xl text-on-surface-variant leading-relaxed mb-12">
-              {t.home_hero_subtitle}
-            </motion.p>
-            <motion.div variants={fadeUp} className="flex flex-col sm:flex-row items-center justify-center gap-6">
-              <Link href="/contact" className="bg-primary text-on-primary px-10 py-4 rounded-xl font-bold text-lg hover:shadow-lg hover:-translate-y-1 transition-all min-w-[200px] text-center">
-                {t.home_hero_cta1}
-              </Link>
-              <Link href="/showcase" className="bg-surface-container text-on-surface px-10 py-4 rounded-xl font-bold text-lg hover:bg-surface-container-high transition-all min-w-[200px] border border-outline-variant/50 hover:shadow-sm text-center">
-                {t.home_hero_cta2}
-              </Link>
+
+        {/* ─── HERO ─── */}
+        <section className="relative overflow-hidden bg-surface dot-grid">
+          {/* Faint orange glow top-right */}
+          <div className="absolute top-0 right-0 w-[600px] h-[600px] bg-primary opacity-[0.04] rounded-full blur-[120px] pointer-events-none" />
+
+          <div className="max-w-7xl mx-auto px-6 pt-20 pb-24 md:pt-28 md:pb-32">
+            <motion.div
+              className="grid grid-cols-1 lg:grid-cols-5 gap-12 lg:gap-16 items-center"
+              initial="hidden"
+              animate="visible"
+              variants={staggerContainer}
+            >
+              {/* Left: headline + CTAs */}
+              <div className="lg:col-span-3">
+                <motion.div variants={fadeUp} className="mb-6">
+                  <SectionLabel>Embedded Systems Engineering</SectionLabel>
+                </motion.div>
+
+                <motion.h1
+                  variants={fadeUp}
+                  className="font-headline font-extrabold text-[clamp(2.8rem,6.5vw,5.5rem)] leading-[0.95] tracking-tight mb-7"
+                >
+                  {lang === "en" ? (
+                    <>
+                      <span className="text-on-surface block">Embedded Linux</span>
+                      <span className="text-on-surface block">& Edge AI.</span>
+                      <span className="text-primary block">Production‑Ready.</span>
+                    </>
+                  ) : (
+                    <span className="text-on-surface">{t.home_hero_title}</span>
+                  )}
+                </motion.h1>
+
+                <motion.p
+                  variants={fadeUp}
+                  className="text-lg text-on-surface-variant leading-relaxed mb-10 max-w-xl"
+                >
+                  {t.home_hero_subtitle}
+                </motion.p>
+
+                <motion.div variants={fadeUp} className="flex flex-wrap gap-4">
+                  <Link
+                    href="/contact"
+                    className="bg-primary text-white px-8 py-3.5 rounded-xl font-semibold text-[15px] hover:bg-tertiary hover:shadow-lg hover:-translate-y-0.5 active:scale-95 transition-all shadow-md"
+                  >
+                    {t.home_hero_cta1}
+                  </Link>
+                  <Link
+                    href="/showcase"
+                    className="bg-surface border border-outline-variant text-on-surface px-8 py-3.5 rounded-xl font-semibold text-[15px] hover:border-primary hover:text-primary hover:bg-primary-fixed transition-all"
+                  >
+                    {t.home_hero_cta2}
+                  </Link>
+                </motion.div>
+              </div>
+
+              {/* Right: stat cards */}
+              <motion.div variants={fadeUp} className="lg:col-span-2 flex flex-col gap-3">
+                {[
+                  { value: "15+", label: lang === "en" ? "Years Avg. Experience" : "ปีประสบการณ์เฉลี่ย", icon: "workspace_premium" },
+                  { value: "200+", label: lang === "en" ? "Devices Shipped" : "อุปกรณ์ที่จัดส่ง", icon: "developer_board" },
+                  { value: "No MOQ", label: lang === "en" ? "Prototype to Production" : "ต้นแบบสู่การผลิต", icon: "rocket_launch" },
+                ].map((stat, i) => (
+                  <div
+                    key={i}
+                    className="bg-surface rounded-2xl p-5 border border-outline-variant flex items-center gap-5 hover:border-primary/40 hover:shadow-md transition-all group"
+                  >
+                    <div className="w-10 h-10 bg-primary-fixed rounded-xl flex items-center justify-center flex-shrink-0 group-hover:bg-primary group-hover:text-white transition-colors">
+                      <span className="material-symbols-outlined text-primary text-xl group-hover:text-white transition-colors">{stat.icon}</span>
+                    </div>
+                    <div>
+                      <div className="font-headline font-bold text-2xl text-on-surface leading-none mb-0.5">
+                        {stat.value}
+                      </div>
+                      <div className="text-xs text-on-surface-variant font-medium">{stat.label}</div>
+                    </div>
+                  </div>
+                ))}
+              </motion.div>
             </motion.div>
-          </motion.div>
-          <div className="absolute -top-24 -right-24 w-96 h-96 bg-primary-fixed opacity-15 blur-[100px] rounded-full"></div>
-          <div className="absolute -bottom-24 -left-24 w-96 h-96 bg-tertiary-fixed opacity-15 blur-[100px] rounded-full"></div>
+          </div>
         </section>
 
-        {/* Trusted By — Auto-Scrolling Carousel with hover expand */}
-        <section className="py-16 border-y border-outline-variant/20 bg-surface-container-lowest overflow-hidden">
-          <div className="max-w-7xl mx-auto px-6 mb-8">
-            <p className="text-center text-[10px] font-bold uppercase tracking-[0.2em] text-outline">
+        {/* ─── TRUSTED BY ─── */}
+        <section className="py-14 border-y border-outline-variant bg-surface-container-low overflow-hidden">
+          <div className="max-w-7xl mx-auto px-6 mb-7 text-center">
+            <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-outline">
               {t.home_trusted}
             </p>
           </div>
           <div className="relative w-full overflow-hidden">
-            <div className="flex gap-16 animate-logo-scroll" style={{ width: "max-content" }}>
+            <div className="flex gap-14 animate-logo-scroll" style={{ width: "max-content" }}>
               {[...LOGO_NUMS, ...LOGO_NUMS].map((num, i) => (
                 <div
                   key={i}
-                  className="relative h-16 w-44 flex-shrink-0 flex items-center justify-center opacity-60 hover:opacity-100 grayscale hover:grayscale-0 hover:scale-125 hover:z-10 transition-all duration-300 cursor-pointer"
+                  className="relative h-12 w-40 flex-shrink-0 flex items-center justify-center opacity-50 grayscale hover:opacity-80 hover:grayscale-0 hover:scale-110 transition-all duration-300 cursor-pointer"
                 >
-                  <Image
-                    src={`/Customer Logo/${num}.png`}
-                    alt={`Customer Logo ${num}`}
-                    fill
-                    sizes="176px"
-                    className="object-contain"
-                  />
+                  <Image src={`/Customer Logo/${num}.png`} alt={`Partner ${num}`} fill sizes="160px" className="object-contain" />
                 </div>
               ))}
             </div>
           </div>
         </section>
 
-        {/* Expert Team Section */}
-        <section className="py-32 bg-surface-container-lowest">
+        {/* ─── WHY ELG ─── */}
+        <section className="py-28 bg-surface">
           <motion.div
             className="max-w-7xl mx-auto px-6"
             initial="hidden"
             whileInView="visible"
-            viewport={{ once: true, margin: "-100px" }}
+            viewport={{ once: true, margin: "-80px" }}
             variants={staggerContainer}
           >
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-24 items-center">
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 xl:gap-28 items-start">
+              {/* Left */}
               <motion.div variants={fadeUp}>
-                <span className="text-primary font-bold uppercase tracking-widest text-xs mb-6 block">
-                  {t.home_team_label}
-                </span>
-                <h2 className="font-headline text-5xl md:text-6xl mb-10 leading-tight">
+                <SectionLabel>{t.home_team_label}</SectionLabel>
+                <h2 className="font-headline font-bold text-[clamp(2.2rem,4vw,3.5rem)] leading-tight tracking-tight mb-6 text-on-surface">
                   {t.home_team_title}
                 </h2>
-                <p className="text-lg text-on-surface-variant leading-relaxed mb-12">
+                <p className="text-on-surface-variant leading-relaxed mb-10 text-[15px]">
                   {t.home_team_desc}
                 </p>
-                <div className="grid grid-cols-2 gap-12">
-                  <div>
-                    <div className="text-5xl font-headline text-primary mb-2">{t.home_team_stat1}</div>
-                    <p className="text-xs font-bold text-outline uppercase tracking-widest">{t.home_team_stat1_label}</p>
+                <div className="grid grid-cols-2 gap-0 border border-outline-variant rounded-2xl overflow-hidden">
+                  <div className="p-7 border-r border-b border-outline-variant">
+                    <div className="font-headline font-bold text-4xl text-primary mb-1">{t.home_team_stat1}</div>
+                    <p className="text-[10px] font-bold text-on-surface-variant uppercase tracking-widest">{t.home_team_stat1_label}</p>
                   </div>
-                  <div>
-                    <div className="text-5xl font-headline text-primary mb-2">{t.home_team_stat2}</div>
-                    <p className="text-xs font-bold text-outline uppercase tracking-widest">{t.home_team_stat2_label}</p>
+                  <div className="p-7 border-b border-outline-variant">
+                    <div className="font-headline font-bold text-4xl text-primary mb-1">{t.home_team_stat2}</div>
+                    <p className="text-[10px] font-bold text-on-surface-variant uppercase tracking-widest">{t.home_team_stat2_label}</p>
+                  </div>
+                  <div className="p-7 border-r border-outline-variant col-span-2">
+                    <p className="text-sm text-on-surface-variant leading-relaxed">
+                      {lang === "en"
+                        ? "Mainline Linux kernel contributors, Yocto layer maintainers, and real-time systems specialists — on every project."
+                        : "นักพัฒนา Linux kernel mainline, ผู้ดูแล Yocto layer และผู้เชี่ยวชาญระบบ real-time ในทุกโครงการ"}
+                    </p>
                   </div>
                 </div>
               </motion.div>
-              <div className="grid grid-cols-2 gap-6">
+
+              {/* Right: feature cards */}
+              <div className="grid grid-cols-2 gap-4">
                 {[
                   { icon: "verified_user", title: t.home_team_f1_title, desc: t.home_team_f1_desc },
                   { icon: "terminal", title: t.home_team_f2_title, desc: t.home_team_f2_desc },
                   { icon: "psychology", title: t.home_team_f3_title, desc: t.home_team_f3_desc },
                   { icon: "groups", title: t.home_team_f4_title, desc: t.home_team_f4_desc },
                 ].map((f, i) => (
-                  <motion.div key={i} variants={fadeUp} className={`bg-surface p-8 rounded-2xl border border-outline-variant/20 shadow-sm hover:shadow-md transition-shadow${i % 2 === 1 ? " lg:mt-12" : ""}`}>
-                    <span className="material-symbols-outlined text-primary mb-6 text-3xl">{f.icon}</span>
-                    <h4 className="font-bold mb-3">{f.title}</h4>
-                    <p className="text-sm text-on-surface-variant leading-relaxed">{f.desc}</p>
+                  <motion.div
+                    key={i}
+                    variants={fadeUp}
+                    className={`bg-surface border border-outline-variant rounded-2xl p-6 hover:border-primary/30 hover:shadow-md transition-all group${i % 2 === 1 ? " lg:mt-6" : ""}`}
+                  >
+                    <div className="w-9 h-9 bg-primary-fixed rounded-lg flex items-center justify-center mb-4 group-hover:bg-primary transition-colors">
+                      <span className="material-symbols-outlined text-primary text-lg group-hover:text-white transition-colors">{f.icon}</span>
+                    </div>
+                    <h4 className="font-headline font-bold text-sm mb-2 text-on-surface">{f.title}</h4>
+                    <p className="text-xs text-on-surface-variant leading-relaxed">{f.desc}</p>
                   </motion.div>
                 ))}
               </div>
@@ -235,38 +304,41 @@ export default function Home() {
           </motion.div>
         </section>
 
-        {/* Core Services */}
-        <section className="py-32 bg-surface">
+        {/* ─── CORE SERVICES ─── */}
+        <section className="py-28 bg-background">
           <motion.div
             className="max-w-7xl mx-auto px-6"
             initial="hidden"
             whileInView="visible"
-            viewport={{ once: true, margin: "-100px" }}
+            viewport={{ once: true, margin: "-80px" }}
             variants={staggerContainer}
           >
-            <motion.div variants={fadeUp} className="text-center mb-16">
-              <span className="text-primary font-bold uppercase tracking-widest text-xs mb-4 block">{t.home_services_label}</span>
-              <h2 className="font-headline text-4xl md:text-5xl text-on-surface">{t.home_services_title}</h2>
+            <motion.div variants={fadeUp} className="mb-14">
+              <SectionLabel>{t.home_services_label}</SectionLabel>
+              <h2 className="font-headline font-bold text-[clamp(2rem,3.5vw,3rem)] text-on-surface tracking-tight">
+                {t.home_services_title}
+              </h2>
             </motion.div>
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
               {HOME_SERVICES.map((service, idx) => (
                 <motion.div key={idx} variants={fadeUp}>
                   <Link
                     href={`/showcase?service=${encodeURIComponent(service.filter)}`}
-                    className="p-8 rounded-2xl hover:bg-surface-container transition-all duration-500 border border-transparent hover:border-outline-variant/30 hover:shadow-lg flex flex-col group bg-white lg:bg-transparent h-full"
+                    className="flex flex-col bg-surface border border-outline-variant rounded-2xl p-7 h-full hover:border-primary/40 hover:shadow-lg hover:-translate-y-1 transition-all duration-300 group"
                   >
-                    <div className="w-14 h-14 bg-surface-container rounded-2xl flex items-center justify-center mb-8 text-primary group-hover:bg-primary group-hover:text-on-primary transition-colors duration-500 shadow-sm group-hover:shadow-md">
-                      <span className="material-symbols-outlined text-3xl">{service.icon}</span>
+                    <div className="w-11 h-11 bg-primary rounded-xl flex items-center justify-center mb-6 shadow-sm group-hover:scale-110 transition-transform duration-300">
+                      <span className="material-symbols-outlined text-white text-[22px]">{service.icon}</span>
                     </div>
-                    <h3 className="font-headline text-2xl mb-4 text-on-surface">
+                    <h3 className="font-headline font-bold text-lg mb-3 text-on-surface tracking-tight">
                       {lang === "en" ? service.titleEN : service.titleTH}
                     </h3>
-                    <p className="text-on-surface-variant leading-relaxed text-sm mb-8 flex-grow">
+                    <p className="text-on-surface-variant text-sm leading-relaxed flex-grow mb-6">
                       {lang === "en" ? service.descEN : service.descTH}
                     </p>
-                    <span className="text-primary font-bold text-sm flex items-center gap-2 opacity-70 group-hover:opacity-100 transition-opacity">
-                      {t.home_services_cta}{" "}
-                      <span className="material-symbols-outlined text-lg transition-transform group-hover:translate-x-1">arrow_right_alt</span>
+                    <span className="text-primary text-sm font-semibold flex items-center gap-1.5 group-hover:gap-2.5 transition-all">
+                      {t.home_services_cta}
+                      <span className="material-symbols-outlined text-base">arrow_forward</span>
                     </span>
                   </Link>
                 </motion.div>
@@ -275,30 +347,33 @@ export default function Home() {
           </motion.div>
         </section>
 
-        {/* Success Stories */}
-        <section className="py-32 bg-white rounded-t-[3rem] border-t border-outline-variant/20 -mt-10 relative z-10 shadow-[0_-10px_40px_rgba(0,0,0,0.02)]">
+        {/* ─── SUCCESS STORIES ─── */}
+        <section className="py-28 bg-surface border-t border-outline-variant">
           <div className="max-w-7xl mx-auto px-6">
             <motion.div
-              className="text-center mb-14"
               initial="hidden"
               whileInView="visible"
               viewport={{ once: true }}
               variants={fadeUp}
+              className="mb-12"
             >
-              <h2 className="font-headline text-4xl md:text-5xl text-on-surface mb-10">{t.home_stories_title}</h2>
+              <SectionLabel>{t.home_stories_title}</SectionLabel>
+              <h2 className="font-headline font-bold text-[clamp(2rem,3.5vw,3rem)] text-on-surface tracking-tight mb-8">
+                {lang === "en" ? "Engineering Case Studies" : "กรณีศึกษาทางวิศวกรรม"}
+              </h2>
 
-              {/* Industry Filter — single scrollable row */}
+              {/* Industry filter */}
               <div className="mb-4">
-                <p className="text-[10px] font-bold uppercase tracking-widest text-outline mb-3">{t.home_filter_industry}</p>
-                <div className="flex overflow-x-auto no-scrollbar gap-2 justify-start md:justify-center pb-1">
+                <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-outline mb-2.5">{t.home_filter_industry}</p>
+                <div className="flex overflow-x-auto hide-scrollbar gap-2 pb-1">
                   {INDUSTRY_KEYS.map((f) => (
                     <button
                       key={f}
                       onClick={() => setIndustryFilter(f)}
-                      className={`whitespace-nowrap px-5 py-2 rounded-full text-xs font-bold transition-all duration-300 flex-shrink-0 ${
+                      className={`whitespace-nowrap px-4 py-1.5 rounded-full text-xs font-semibold transition-all flex-shrink-0 border ${
                         industryFilter === f
-                          ? "bg-primary text-on-primary shadow-md"
-                          : "bg-surface-container text-on-surface-variant hover:bg-surface-container-high"
+                          ? "bg-primary text-white border-primary shadow-sm"
+                          : "bg-surface border-outline-variant text-on-surface-variant hover:border-primary/40 hover:text-on-surface"
                       }`}
                     >
                       {lang === "en" ? INDUSTRY_LABELS[f].en : INDUSTRY_LABELS[f].th}
@@ -307,18 +382,18 @@ export default function Home() {
                 </div>
               </div>
 
-              {/* Service Filter */}
+              {/* Service filter */}
               <div>
-                <p className="text-[10px] font-bold uppercase tracking-widest text-outline mb-3">{t.home_filter_service}</p>
-                <div className="flex overflow-x-auto no-scrollbar gap-2 justify-start md:justify-center pb-1">
+                <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-outline mb-2.5">{t.home_filter_service}</p>
+                <div className="flex overflow-x-auto hide-scrollbar gap-2 pb-1">
                   {SERVICE_FILTERS.map((f) => (
                     <button
                       key={f}
                       onClick={() => setServiceFilter(f)}
-                      className={`whitespace-nowrap px-5 py-2 rounded-full text-xs font-bold transition-all duration-300 flex-shrink-0 ${
+                      className={`whitespace-nowrap px-4 py-1.5 rounded-full text-xs font-semibold transition-all flex-shrink-0 border ${
                         serviceFilter === f
-                          ? "bg-on-surface text-surface shadow-md"
-                          : "bg-surface-container text-on-surface-variant hover:bg-surface-container-high"
+                          ? "bg-on-surface text-surface border-on-surface shadow-sm"
+                          : "bg-surface border-outline-variant text-on-surface-variant hover:border-on-surface/30 hover:text-on-surface"
                       }`}
                     >
                       {lang === "en" ? SERVICE_LABELS[f].en : SERVICE_LABELS[f].th}
@@ -328,63 +403,76 @@ export default function Home() {
               </div>
             </motion.div>
 
-            {/* Story Cards */}
+            {/* Story cards */}
             <AnimatePresence mode="popLayout">
               {filteredStories.length === 0 ? (
-                <motion.div key="empty" initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="text-center py-24 text-on-surface-variant">
-                  <span className="material-symbols-outlined text-6xl mb-4 block opacity-30">search_off</span>
-                  <p className="text-xl font-headline">{t.home_stories_empty}</p>
+                <motion.div
+                  key="empty"
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  className="text-center py-24 text-on-surface-variant border border-dashed border-outline-variant rounded-2xl"
+                >
+                  <span className="material-symbols-outlined text-5xl mb-3 block opacity-25">search_off</span>
+                  <p className="font-headline font-bold text-lg">{t.home_stories_empty}</p>
                 </motion.div>
               ) : (
-                <motion.div key={industryFilter + serviceFilter} className="grid grid-cols-1 gap-32" layout>
+                <motion.div key={industryFilter + serviceFilter} className="flex flex-col gap-24" layout>
                   {filteredStories.map((story, idx) => (
                     <motion.div
                       key={story.id}
-                      initial={{ opacity: 0, y: 30 }}
+                      initial={{ opacity: 0, y: 24 }}
                       animate={{ opacity: 1, y: 0 }}
-                      exit={{ opacity: 0, y: -20 }}
-                      transition={{ duration: 0.4, delay: idx * 0.1 }}
-                      className={`group flex flex-col ${idx % 2 === 0 ? "md:flex-row" : "md:flex-row-reverse"} gap-12 md:gap-24 items-center`}
+                      exit={{ opacity: 0, y: -16 }}
+                      transition={{ duration: 0.4, delay: idx * 0.08 }}
+                      className={`group flex flex-col ${idx % 2 === 0 ? "md:flex-row" : "md:flex-row-reverse"} gap-10 md:gap-16 items-center`}
                     >
-                      <div className="w-full md:w-1/2 overflow-hidden rounded-[2rem] bg-surface-container-lowest shadow-xl border border-outline-variant/10 relative">
-                        <div className="absolute inset-0 bg-primary/0 group-hover:bg-primary/10 transition-colors duration-700 z-10 rounded-[2rem]" />
+                      {/* Image */}
+                      <div className="w-full md:w-1/2 overflow-hidden rounded-2xl border border-outline-variant shadow-sm relative">
+                        <div className="absolute inset-0 bg-primary/0 group-hover:bg-primary/8 transition-colors duration-500 z-10 rounded-2xl" />
                         <img
                           alt={lang === "en" ? story.titleKey : story.titleTH}
-                          className="w-full h-[450px] object-cover transition-transform duration-700 group-hover:scale-105"
                           src={story.img}
+                          className="w-full h-[380px] md:h-[420px] object-cover transition-transform duration-700 group-hover:scale-[1.03]"
                         />
                       </div>
-                      <div className="w-full md:w-1/2 max-w-lg">
-                        <div className="flex items-center gap-3 mb-4">
-                          <span className="w-8 h-px bg-primary/40" />
-                          <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-primary">
+
+                      {/* Text */}
+                      <div className="w-full md:w-1/2">
+                        <div className="flex items-center gap-2 mb-3">
+                          <span className="w-2 h-2 bg-primary rounded-sm flex-shrink-0" />
+                          <span className="text-[10px] font-bold uppercase tracking-[0.15em] text-primary">
                             {lang === "en" ? INDUSTRY_LABELS[story.industryKey].en : INDUSTRY_LABELS[story.industryKey].th}
                           </span>
                         </div>
-                        <div className="flex flex-wrap gap-2 mb-5">
+                        <div className="flex flex-wrap gap-1.5 mb-5">
                           {story.services.map((svc) => (
-                            <span key={svc} className="px-3 py-1 bg-primary/8 text-primary border border-primary/20 rounded-full text-[10px] font-bold uppercase tracking-wider">{svc}</span>
+                            <span key={svc} className="px-2.5 py-1 bg-primary-fixed text-on-primary-fixed border border-primary/15 rounded-lg text-[10px] font-bold uppercase tracking-wider">
+                              {svc}
+                            </span>
                           ))}
                         </div>
-                        <h3 className="font-headline text-4xl mb-6 text-on-surface leading-tight transition-colors group-hover:text-primary">
+                        <h3 className="font-headline font-bold text-[clamp(1.6rem,2.5vw,2.5rem)] mb-5 text-on-surface leading-tight tracking-tight group-hover:text-primary transition-colors duration-300">
                           {lang === "en" ? story.titleKey : story.titleTH}
                         </h3>
-                        <p className="text-lg text-on-surface-variant leading-relaxed mb-10">
+                        <p className="text-on-surface-variant leading-relaxed mb-8 text-[15px]">
                           {lang === "en" ? story.descEN : story.descTH}
                         </p>
-                        <div className="grid grid-cols-2 gap-8 mb-10">
-                          <div>
-                            <div className="text-2xl font-headline text-on-surface mb-1">{story.stat1.value}</div>
+                        <div className="grid grid-cols-2 gap-px bg-outline-variant rounded-xl overflow-hidden mb-8">
+                          <div className="bg-surface p-5">
+                            <div className="font-headline font-bold text-xl text-on-surface mb-1">{story.stat1.value}</div>
                             <div className="text-[10px] font-bold text-outline uppercase tracking-widest">{lang === "en" ? story.stat1.labelEN : story.stat1.labelTH}</div>
                           </div>
-                          <div>
-                            <div className="text-2xl font-headline text-on-surface mb-1">{story.stat2.value}</div>
+                          <div className="bg-surface p-5">
+                            <div className="font-headline font-bold text-xl text-on-surface mb-1">{story.stat2.value}</div>
                             <div className="text-[10px] font-bold text-outline uppercase tracking-widest">{lang === "en" ? story.stat2.labelEN : story.stat2.labelTH}</div>
                           </div>
                         </div>
-                        <Link href={`/showcase/${story.id}`} className="inline-flex items-center gap-2 py-2 text-primary font-bold border-b-2 border-primary/10 hover:border-primary transition-all group/btn">
+                        <Link
+                          href={`/showcase/${story.id}`}
+                          className="inline-flex items-center gap-2 text-primary font-semibold text-sm border-b border-primary/20 pb-0.5 hover:border-primary hover:gap-3 transition-all"
+                        >
                           {t.home_stories_view}
-                          <span className="material-symbols-outlined text-lg transition-transform group-hover/btn:-translate-y-1 group-hover/btn:translate-x-1">arrow_outward</span>
+                          <span className="material-symbols-outlined text-base">arrow_outward</span>
                         </Link>
                       </div>
                     </motion.div>
@@ -393,75 +481,120 @@ export default function Home() {
               )}
             </AnimatePresence>
 
-            <div className="mt-32 text-center">
-              <Link href="/showcase" className="px-8 py-3 rounded-full border border-outline-variant text-on-surface font-bold hover:bg-surface hover:border-primary hover:text-primary transition-all hover:shadow-md inline-block">
+            <div className="mt-20 text-center">
+              <Link
+                href="/showcase"
+                className="inline-flex items-center gap-2 px-8 py-3 rounded-xl border border-outline-variant text-on-surface font-semibold text-sm hover:border-primary hover:text-primary hover:bg-primary-fixed transition-all"
+              >
                 {t.home_stories_more}
+                <span className="material-symbols-outlined text-base">arrow_forward</span>
               </Link>
             </div>
           </div>
         </section>
 
-        {/* No MOQ Value Prop */}
-        <section className="py-32 bg-primary text-on-primary">
+        {/* ─── NO MOQ — DARK SECTION ─── */}
+        <section className="bg-[#0D0D0D] text-white py-28 overflow-hidden relative">
+          {/* Subtle orange glow */}
+          <div className="absolute bottom-0 left-0 w-[500px] h-[400px] bg-primary opacity-[0.07] rounded-full blur-[100px] pointer-events-none" />
+
           <div className="max-w-7xl mx-auto px-6">
             <motion.div
-              className="max-w-4xl"
               initial="hidden"
               whileInView="visible"
-              viewport={{ once: true, margin: "-100px" }}
+              viewport={{ once: true, margin: "-80px" }}
               variants={staggerContainer}
             >
-              <motion.h2 variants={fadeUp} className="font-headline text-5xl md:text-7xl mb-10 leading-tight drop-shadow-sm">
-                {lang === "en" ? <>Elite Expertise. <br />No Minimum Order.</> : <>ความเชี่ยวชาญระดับสูงสุด <br />ไม่มีขั้นต่ำในการสั่งซื้อ</>}
+              <motion.div variants={fadeUp} className="flex items-center gap-2 mb-8">
+                <span className="w-2.5 h-2.5 bg-primary rounded-sm" />
+                <span className="text-[11px] font-bold uppercase tracking-[0.14em] text-white/50">
+                  {lang === "en" ? "Our Promise" : "คำสัญญาของเรา"}
+                </span>
+              </motion.div>
+
+              <motion.h2
+                variants={fadeUp}
+                className="font-headline font-extrabold text-[clamp(2.5rem,6vw,5rem)] leading-[0.95] tracking-tight mb-8"
+              >
+                {lang === "en" ? (
+                  <>
+                    <span className="text-white block">Industrial Expertise.</span>
+                    <span className="text-primary block">Zero Minimum Order.</span>
+                  </>
+                ) : (
+                  <>
+                    <span className="text-white block">ความเชี่ยวชาญระดับอุตสาหกรรม</span>
+                    <span className="text-primary block">ไม่มีขั้นต่ำในการสั่งซื้อ</span>
+                  </>
+                )}
               </motion.h2>
-              <motion.p variants={fadeUp} className="text-xl md:text-2xl opacity-90 leading-relaxed mb-16 max-w-3xl">
+
+              <motion.p
+                variants={fadeUp}
+                className="text-white/60 text-lg leading-relaxed max-w-2xl mb-16"
+              >
                 {t.home_moq_subtitle}
               </motion.p>
-              <motion.div variants={fadeUp} className="grid grid-cols-1 md:grid-cols-2 gap-16">
-                <div className="border-t border-on-primary/20 pt-8 hover:-translate-y-1 transition-transform">
-                  <p className="font-headline text-3xl mb-4">{t.home_moq_proto_title}</p>
-                  <p className="opacity-80 leading-relaxed">{t.home_moq_proto_desc}</p>
+
+              <motion.div variants={fadeUp} className="grid grid-cols-1 md:grid-cols-2 gap-px bg-white/10 rounded-2xl overflow-hidden">
+                <div className="bg-[#0D0D0D] p-10 hover:bg-white/[0.03] transition-colors">
+                  <div className="w-10 h-10 bg-primary/15 rounded-xl flex items-center justify-center mb-6">
+                    <span className="material-symbols-outlined text-primary text-xl">bolt</span>
+                  </div>
+                  <h3 className="font-headline font-bold text-xl text-white mb-3">{t.home_moq_proto_title}</h3>
+                  <p className="text-white/55 leading-relaxed text-[15px]">{t.home_moq_proto_desc}</p>
                 </div>
-                <div className="border-t border-on-primary/20 pt-8 hover:-translate-y-1 transition-transform">
-                  <p className="font-headline text-3xl mb-4">{t.home_moq_scale_title}</p>
-                  <p className="opacity-80 leading-relaxed">{t.home_moq_scale_desc}</p>
+                <div className="bg-[#0D0D0D] p-10 hover:bg-white/[0.03] transition-colors">
+                  <div className="w-10 h-10 bg-primary/15 rounded-xl flex items-center justify-center mb-6">
+                    <span className="material-symbols-outlined text-primary text-xl">trending_up</span>
+                  </div>
+                  <h3 className="font-headline font-bold text-xl text-white mb-3">{t.home_moq_scale_title}</h3>
+                  <p className="text-white/55 leading-relaxed text-[15px]">{t.home_moq_scale_desc}</p>
                 </div>
               </motion.div>
             </motion.div>
           </div>
         </section>
 
-        {/* Newsletter / CTA */}
-        <section className="py-40 bg-surface relative overflow-hidden">
-          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-primary-container opacity-20 blur-[120px] rounded-full pointer-events-none" />
+        {/* ─── CTA / NEWSLETTER ─── */}
+        <section className="py-28 bg-primary-fixed">
           <motion.div
-            className="max-w-5xl mx-auto px-6 text-center relative z-10"
+            className="max-w-2xl mx-auto px-6 text-center"
             initial="hidden"
             whileInView="visible"
-            viewport={{ once: true, margin: "-100px" }}
+            viewport={{ once: true, margin: "-80px" }}
             variants={staggerContainer}
           >
-            <motion.h2 variants={fadeUp} className="font-headline text-5xl md:text-6xl mb-8 text-on-surface">
+            <motion.div variants={fadeUp} className="flex items-center justify-center gap-2 mb-5">
+              <span className="w-2.5 h-2.5 bg-primary rounded-sm" />
+              <span className="text-[11px] font-bold uppercase tracking-[0.14em] text-on-primary-fixed-variant">
+                {lang === "en" ? "Get Started" : "เริ่มต้น"}
+              </span>
+            </motion.div>
+            <motion.h2 variants={fadeUp} className="font-headline font-bold text-[clamp(1.8rem,4vw,3rem)] mb-5 text-on-primary-fixed tracking-tight leading-tight">
               {t.home_cta_title}
             </motion.h2>
-            <motion.p variants={fadeUp} className="text-xl text-on-surface-variant mb-16 max-w-xl mx-auto">
+            <motion.p variants={fadeUp} className="text-on-primary-fixed-variant text-[15px] mb-10 leading-relaxed">
               {t.home_cta_subtitle}
             </motion.p>
-            <motion.form variants={fadeUp} className="max-w-lg mx-auto flex flex-col sm:flex-row gap-3">
+            <motion.form variants={fadeUp} className="flex flex-col sm:flex-row gap-3 max-w-md mx-auto">
               <input
-                className="flex-grow bg-white border border-outline-variant/30 rounded-xl px-6 py-4 focus:ring-2 focus:ring-primary focus:border-transparent outline-none shadow-sm transition-all text-on-surface"
+                className="flex-grow bg-white border border-primary/20 rounded-xl px-5 py-3.5 focus:ring-2 focus:ring-primary focus:border-transparent outline-none text-on-surface text-[15px] placeholder:text-on-surface-variant shadow-sm"
                 placeholder={t.home_cta_placeholder}
                 type="email"
               />
-              <button className="bg-on-surface text-surface px-8 py-4 rounded-xl font-bold hover:bg-primary hover:text-on-primary transition-all shadow-md hover:shadow-lg focus:ring-4 focus:ring-primary/20">
+              <button
+                type="submit"
+                className="bg-primary text-white px-7 py-3.5 rounded-xl font-semibold text-[15px] hover:bg-tertiary hover:shadow-lg active:scale-95 transition-all shadow-md whitespace-nowrap"
+              >
                 {t.home_cta_btn}
               </button>
             </motion.form>
           </motion.div>
         </section>
+
       </main>
 
-      {/* CSS for infinite scroll animation */}
       <style jsx global>{`
         @keyframes logoScroll {
           0% { transform: translateX(0); }
@@ -473,8 +606,6 @@ export default function Home() {
         .animate-logo-scroll:hover {
           animation-play-state: paused;
         }
-        .no-scrollbar::-webkit-scrollbar { display: none; }
-        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
       `}</style>
     </>
   );
