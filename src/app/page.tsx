@@ -144,26 +144,26 @@ export default function Home() {
 
           <div className="max-w-7xl mx-auto px-6 pt-20 pb-24 md:pt-28 md:pb-32">
             <motion.div
-              className="grid grid-cols-1 lg:grid-cols-5 gap-12 lg:gap-16 items-center"
+              className="grid grid-cols-1 xl:grid-cols-5 gap-12 xl:gap-16 items-center"
               initial="hidden"
               animate="visible"
               variants={staggerContainer}
             >
               {/* Left: headline + CTAs */}
-              <div className="lg:col-span-3">
+              <div className="xl:col-span-3 min-w-0">
                 <motion.div variants={fadeUp} className="mb-6">
                   <SectionLabel>Embedded Systems Engineering</SectionLabel>
                 </motion.div>
 
                 <motion.h1
                   variants={fadeUp}
-                  className="font-headline font-extrabold text-[clamp(2.8rem,6.5vw,5.5rem)] leading-[0.95] tracking-tight mb-7"
+                  className="font-headline font-extrabold text-[clamp(2.4rem,4vw,3.8rem)] leading-[1.05] tracking-tight mb-7 break-words"
                 >
                   {lang === "en" ? (
                     <>
                       <span className="text-on-surface block">Embedded Linux</span>
                       <span className="text-on-surface block">& Edge AI.</span>
-                      <span className="text-primary block">Production‑Ready.</span>
+                      <span className="text-primary block">Production-Ready.</span>
                     </>
                   ) : (
                     <span className="text-on-surface">{t.home_hero_title}</span>
@@ -194,7 +194,7 @@ export default function Home() {
               </div>
 
               {/* Right: stat cards */}
-              <motion.div variants={fadeUp} className="lg:col-span-2 flex flex-col gap-3">
+              <motion.div variants={fadeUp} className="xl:col-span-2 min-w-0 flex flex-col gap-3 xl:max-w-none max-w-sm">
                 {[
                   { value: "15+", label: lang === "en" ? "Years Avg. Experience" : "ปีประสบการณ์เฉลี่ย", icon: "workspace_premium" },
                   { value: "200+", label: lang === "en" ? "Devices Shipped" : "อุปกรณ์ที่จัดส่ง", icon: "developer_board" },
